@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="settings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-cube"></i>
+                <span>Dashboard</span>
+            </div>
+            <button class="close-sidebar" onclick="toggleSidebar()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Overview</span>
+            </a>
+            <a href="dashboard.html" class="nav-item" data-page="analytics" id="analyticsNav">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="dashboard.html" class="nav-item" data-page="users" id="usersNav">
+                <i class="fas fa-users"></i>
+                <span>Users</span>
+            </a>
+            <a href="#" class="nav-item active">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name" id="userName">User</span>
+                    <span class="user-role" id="userRole">User</span>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <button class="menu-toggle" onclick="toggleSidebar()">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="header-right">
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="notifications">
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Settings Content -->
+        <div class="content">
+            <div class="page-header">
+                <h1>Account Settings</h1>
+                <p>Manage your account preferences and security settings.</p>
+            </div>
+
+            <div class="settings-container">
+                <!-- Profile Settings with Avatar -->
+                <div class="settings-section">
+                    <h2><i class="fas fa-user"></i> Profile Information</h2>
+                    
+                    <!-- Avatar Section -->
+                    <div class="avatar-section">
+                        <div class="current-avatar" id="currentAvatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="avatar-info">
+                            <h3>Profile Photo</h3>
+                            <p>Upload a new photo or choose from presets</p>
+                        </div>
+                        <div class="avatar-actions">
+                            <label for="avatarInput" class="upload-btn">
+                                <i class="fas fa-upload"></i> Upload Photo
+                            </label>
+                            <input type="file" id="avatarInput" accept="image/*" style="display: none;" onchange="handleAvatarUpload(event)">
+                            <button class="remove-btn" onclick="removeAvatar()">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                        <!-- Avatar Presets -->
+                        <div class="avatar-presets">
+                            <span class="preset-label">Or choose a preset:</span>
+                            <div class="preset-avatars">
+                                <button class="preset-avatar" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)" onclick="setPresetAvatar(1)">A</button>
+                                <button class="preset-avatar" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)" onclick="setPresetAvatar(2)">B</button>
+                                <button class="preset-avatar" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)" onclick="setPresetAvatar(3)">C</button>
+                                <button class="preset-avatar" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)" onclick="setPresetAvatar(4)">D</button>
+                                <button class="preset-avatar" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%)" onclick="setPresetAvatar(5)">E</button>
+                                <button class="preset-avatar" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)" onclick="setPresetAvatar(6)">F</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form id="profileForm" class="settings-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="settingsName">Full Name</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user"></i>
+                                    <input type="text" id="settingsName" name="name" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="settingsEmail">Email Address</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-envelope"></i>
+                                    <input type="email" id="settingsEmail" name="email" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="settingsPhone">Phone Number</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-phone"></i>
+                                    <input type="tel" id="settingsPhone" name="phone" placeholder="Enter your phone number">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="settingsRole">Account Type</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-user-tag"></i>
+                                    <input type="text" id="settingsRole" name="role" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="settingsBio">Bio</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-align-left"></i>
+                                <textarea id="settingsBio" name="bio" placeholder="Tell us about yourself..." rows="3"></textarea>
+                            </div>
+                        </div>
+                        <button type="submit" class="save-btn">
+                            <span class="btn-text">Save Changes</span>
+                            <span class="btn-loader"></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Change Password -->
+                <div class="settings-section">
+                    <h2><i class="fas fa-lock"></i> Change Password</h2>
+                    <form id="passwordForm" class="settings-form">
+                        <div class="form-group">
+                            <label for="currentPassword">Current Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="currentPassword" name="currentPassword" required>
+                                <button type="button" class="toggle-password" onclick="togglePasswordVisibility('currentPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="newPassword" name="newPassword" required>
+                                    <button type="button" class="toggle-password" onclick="togglePasswordVisibility('newPassword')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm New Password</label>
+                                <div class="input-wrapper">
+                                    <i class="fas fa-lock"></i>
+                                    <input type="password" id="confirmPassword" name="confirmPassword" required>
+                                    <button type="button" class="toggle-password" onclick="togglePasswordVisibility('confirmPassword')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="save-btn">
+                            <span class="btn-text">Update Password</span>
+                            <span class="btn-loader"></span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Preferences -->
+                <div class="settings-section">
+                    <h2><i class="fas fa-sliders-h"></i> Preferences</h2>
+                    <div class="preferences-list">
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <span class="preference-title">Email Notifications</span>
+                                <span class="preference-desc">Receive email updates about your account</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="emailNotifications" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <span class="preference-title">Push Notifications</span>
+                                <span class="preference-desc">Receive push notifications on your device</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="pushNotifications">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <span class="preference-title">Two-Factor Authentication</span>
+                                <span class="preference-desc">Add an extra layer of security to your account</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="twoFactor">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <span class="preference-title">Newsletter Subscription</span>
+                                <span class="preference-desc">Subscribe to our newsletter for updates</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="newsletter" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="preference-item">
+                            <div class="preference-info">
+                                <span class="preference-title">Activity Emails</span>
+                                <span class="preference-desc">Get notified about account activity</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" id="activityEmails" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="settings-section danger-zone">
+                    <h2><i class="fas fa-exclamation-triangle"></i> Danger Zone</h2>
+                    <div class="danger-content">
+                        <div class="danger-item">
+                            <div class="danger-info">
+                                <span class="danger-title">Delete Account</span>
+                                <span class="danger-desc">Once you delete your account, there is no going back. Please be certain.</span>
+                            </div>
+                            <button class="danger-btn" onclick="confirmDeleteAccount()">Delete Account</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="settings.js"></script>
+</body>
+</html>
